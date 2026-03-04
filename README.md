@@ -66,8 +66,8 @@ mafft --localpair --maxiterate 1000 input.fasta > aligned_input.fasta
 ```bash
 priorcons integrate-consensus \
     --aligned-fasta aligned_input.fasta \
-    --priors virus_priors.json \
-    --output integrated_consensus.fasta
+    --priors virus_priors.parquet \
+    --output otput_dir
 ```
 ---
 
@@ -80,6 +80,13 @@ priorcons integrate-consensus \
 3.  **Evaluate** the corresponding candidate window using the priors.
 4.  **Accept** candidate window only if the score is evolutionarily plausible (below the statistical threshold).
 5.  **Produce** an integrated consensus with increased completeness and maintained accuracy.
+
+
+**Output dir contents:**
+
+*  **{sample_name}-INTEGRATED.fasta:** A FASTA file with the integrated sequence.
+* **qc.json:** A json file with summary statistics of the integration process. 
+* **windows_trace.csv:** A table with records of the window selection process.
 
 ---
 
