@@ -85,9 +85,7 @@ What happens inside, in order:
    skipped); candidate insertions are never added. Gap runs longer than `--max-deletion-length`
    are written as N.
 
-The defaults are the configuration validated on public RSV data; see
-[`docs/defaults.md`](docs/defaults.md) for what each one is based on and for the known limitation
-(within-sample polymorphism).
+The defaults are the configuration validated on public RSV data.
 
 ### Options
 

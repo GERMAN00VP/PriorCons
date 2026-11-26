@@ -6,25 +6,31 @@ on:
 
 jobs:
   pytest:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         include:
-          # oldest supported stack
+          # Python 3.9 is not provided for ubuntu-latest (26.04): run it on 24.04.
+          # numpy 1.26.4 covers the numpy 1.x series; the other jobs get the latest numpy.
           - python: "3.9"
+            os: ubuntu-24.04
             deps: "numpy==1.26.4"
           - python: "3.10"
+            os: ubuntu-latest
             deps: ""
           - python: "3.11"
+            os: ubuntu-latest
             deps: ""
           - python: "3.12"
+            os: ubuntu-latest
             deps: ""
           - python: "3.13"
+            os: ubuntu-latest
             deps: ""
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
       - name: Install
