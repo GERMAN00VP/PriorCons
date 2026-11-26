@@ -1,0 +1,5 @@
+# Extra files for the source distribution (sdist); the wheel holds only the priorcons package.
+# The tests and their data are shipped so that `python -m pytest tests` runs from the unpacked
+# sdist, including the regression on tests/data (see tests/data/README.md).
+graft tests
+global-exclude __pycache__ *.py[cod]

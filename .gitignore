@@ -1,15 +1,35 @@
-# Archivos de instalación y build
+# Build and packaging
 dist/
 build/
-priorcons.egg-info/
+*.egg-info/
+.eggs/
+*.whl
+*.tar.gz
 
-# Entorno virtual
+# Virtual environments
 venv/
 .venv/
 
-# Archivos de caché
+# Python, test and lint caches
 __pycache__/
 *.pyc
+.hypothesis/
+.pytest_cache/
+.ruff_cache/
 
-# Archivos de analisis de jupyter
+# Jupyter notebooks
 priorcons/*.ipynb
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+.Rhistory
+
+# Local working files, not published
+CLAUDE.md
+.claude/
+cluster/
+readme_upload.md
+docs/
