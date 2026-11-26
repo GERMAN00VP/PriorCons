@@ -28,8 +28,6 @@ priorcons/*.ipynb
 .Rhistory
 
 # Local working files, not published
-CLAUDE.md
-.claude/
 cluster/
 readme_upload.md
 docs/
